@@ -54,11 +54,12 @@ each skill and checks for drift, with its own test suite in [`tests/`](tests/).
 | [`revisao-de-livro`](revisao-de-livro/SKILL.md) | Second pass over a whole book's chapter reviews, looking for what only exists *between* chapters: unpaid promises, shifting internal rules, characters who vanish, the reader's engagement curve. |
 | [`pega-mania`](pega-mania/SKILL.md) | Hunts the agent's writing tics that the author rejects in text he will narrate or publish (stating and denying in the same breath, suspense that only announces, questions the text answers itself, punchline fragments, closers that repeat), using one living list shared by every project, a grep pass and the `/humanizer` skill, and records each new tic he confirms with the real sentence and its rewrite. |
 
-### Token triage in the browser
+### Memecoins in the browser
 
 | Skill | What it does |
 |---|---|
 | [`olha-essa`](olha-essa/SKILL.md) | Quick, read-only triage of a pump.fun (Solana) memecoin open in the author's Chrome: reads the token page without touching it, cross-checks GMGN and the creator's profile in parallel tabs, and answers in a header plus five lines, each number with its source. It reports how the token fares against the author's written criteria and never recommends buying or selling. Instructions only, no code, with a budget of eight browser calls and reference cases to recheck when a limit changes. |
+| [`investigacoin`](investigacoin/SKILL.md) | Read-only investigation of a pump.fun caller or token creator (Solana or Elysium) before the author decides whether to follow them: reads the profile in a parallel Chrome tab, pulls the callouts embedded in the page with a read-only snippet, recomputes the hit rate on memecoins only and per chain (the profile's own rate mixes Hyperliquid perps and other chains), checks each written criterion as met, not met or "no written cut", and debates instead of giving a verdict. Also finds new names from who the followed callers follow. |
 
 ### Clinical study
 
@@ -106,6 +107,6 @@ feito por agente (`jogos-ai-first`, que é o método, e uma por motor: Godot, De
 de engenharia (`arquitetura-ai-first`, `code-audit`, `python-on-rails` e `seguranca-ai-first`), uma de trabalho com outros modelos (`delegar`, que
 passa tarefa pesada ao GPT e ao Gemini para poupar a cota do Claude), duas de revisão de ficção
 (`revisao-de-capitulo` e `revisao-de-livro`), uma de estudo clínico (`casos-ai-first`, paciente
-simulado a partir de relato de caso real, com psiquiatria preenchida e dor e anestesiologia em esqueleto) e uma de triagem de memecoin no navegador (`olha-essa`, só leitura, sem recomendar compra nem venda). A ideia comum é fazer o agente provar sozinho o que
+simulado a partir de relato de caso real, com psiquiatria preenchida e dor e anestesiologia em esqueleto) e duas de memecoin no navegador (`olha-essa`, triagem do token, e `investigacoin`, investigação de chamador ou criador; as duas só leem e não recomendam compra nem venda). A ideia comum é fazer o agente provar sozinho o que
 hoje só uma pessoa consegue verificar. Cada lição traz a data e o projeto em que foi medida. A
 operação do repositório está no [`CONTRIBUTING.md`](CONTRIBUTING.md).
