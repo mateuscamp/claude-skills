@@ -58,7 +58,7 @@ each skill and checks for drift, with its own test suite in [`tests/`](tests/).
 
 | Skill | What it does |
 |---|---|
-| [`olha-essa`](olha-essa/SKILL.md) | Quick, read-only triage of a pump.fun (Solana) memecoin open in the author's Chrome: reads the token page without touching it, cross-checks GMGN and the creator's profile in parallel tabs, and answers in a header plus five lines, each number with its source. It reports how the token fares against the author's written criteria and never recommends buying or selling. Instructions only, no code, with a budget of eight browser calls and reference cases to recheck when a limit changes. |
+| [`olha-essa`](olha-essa/SKILL.md) | Quick, read-only triage of a pump.fun (Solana) memecoin open in the author's Chrome: reads the token page without touching it, cross-checks GMGN and the creator's profile in parallel tabs, and answers in two lines with a two-part grade: a letter from A to J for safety (J fails outright) and a number from 1 to 10 for potential, each point that moved the grade shown with its source. The grade is a count of the author's written criteria and never a recommendation to buy or sell. Instructions only, no code, with a budget of eight browser calls and reference cases to recheck when a limit changes. |
 
 ### Clinical study
 
