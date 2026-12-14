@@ -40,6 +40,12 @@ each skill and checks for drift, with its own test suite in [`tests/`](tests/).
 | [`python-on-rails`](python-on-rails/SKILL.md) | Rails for agent-written Python: what holds in every project (uv with a lockfile, a fixed ruff rule set, strict basedpyright that fails on warnings, pytest with tests seen failing first, a single `make check` gate shared by the agent, the Stop hook and CI, typed data, explicit errors, config validated at startup, dependency audit, suppressions only with a written reason), what is a default with a declared exit (`src/` layout, a pure domain enforced by import-linter), what each project decides, and FastAPI and Django references, all measured on throwaway projects. |
 | [`seguranca-ai-first`](seguranca-ai-first/SKILL.md) | Security for agent-built apps that hold secrets or personal data, drive a logged-in browser or parse files from outside: name the attacker before choosing a defense, then close the four shortcuts measured on throwaway apps that survived one to four rounds of code review and audit (outside files parsed in the process that holds the secret, world-readable databases, a browser without sandbox because of a library default, passwords taught on the command line), each with a fix and a test the agent runs by itself. |
 
+### Security testing
+
+| Skill | What it does |
+|---|---|
+| [ai-first-pentest](ai-first-pentest/SKILL.md) | Runs authorized lab, bug bounty, internal and consulting tests with live scope checks, command explanations, evidence and reporting briefs. |
+
 ### Working with other models
 
 | Skill | What it does |
