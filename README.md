@@ -42,12 +42,6 @@ each skill and checks for drift, with its own test suite in [`tests/`](tests/).
 | [`revisao-engenharia`](revisao-engenharia/SKILL.md) | Read-only second-pass engineering review covering security, performance and resource usage, edge-case/concurrency correctness and high-impact maintainability, with severity-ranked findings and verdict. Standalone adaptation complementing `revisao-de-codigo` and feeding `code-audit`. |
 | [`seguranca-ai-first`](seguranca-ai-first/SKILL.md) | Security for agent-built apps that hold secrets or personal data, drive a logged-in browser or parse files from outside: name the attacker before choosing a defense, then close the four shortcuts measured on throwaway apps that survived one to four rounds of code review and audit (outside files parsed in the process that holds the secret, world-readable databases, a browser without sandbox because of a library default, passwords taught on the command line), each with a fix and a test the agent runs by itself. |
 
-### Security testing
-
-| Skill | What it does |
-|---|---|
-| [ai-first-pentest](ai-first-pentest/SKILL.md) | Runs authorized lab, bug bounty, internal and consulting tests with live scope checks, command explanations, evidence and reporting briefs. |
-
 ### Working with other models
 
 | Skill | What it does |
@@ -67,12 +61,6 @@ each skill and checks for drift, with its own test suite in [`tests/`](tests/).
 | Skill | What it does |
 |---|---|
 | [`olha-essa`](olha-essa/SKILL.md) | Quick, read-only triage of a pump.fun (Solana) memecoin open in the author's Chrome: reads the token page without touching it, cross-checks GMGN and the creator's profile in parallel tabs, and answers in two lines with a two-part grade: a letter from A to J for safety (J fails outright) and a number from 1 to 10 for potential, each point that moved the grade shown with its source. The grade is a count of the author's written criteria and never a recommendation to buy or sell. Instructions only, no code, with a budget of eight browser calls and reference cases to recheck when a limit changes. |
-
-### Clinical study
-
-| Skill | What it does |
-|---|---|
-| [`casos-ai-first`](casos-ai-first/SKILL.md) | Simulated patient built from a real, openly licensed case report in PubMed Central: the agent plays the patient without leaking the diagnosis (answers that carry no signal when the report is silent, preparation in a subagent, spoilers at the end of the case file), the user leads as the physician, and the correction grades against diagnostic criteria applied to the facts, not the authors' label, and against the guidelines the project has annotated. One method, one reference file per specialty: psychiatry today; pain and anesthesiology are stubs. Study material, not clinical advice. |
 
 ## Using them
 
@@ -119,7 +107,6 @@ feito por agente (`jogos-ai-first`, que é o método, e uma por motor: Godot, De
 de engenharia (`arquitetura-ai-first`, `code-audit`, `python-on-rails`, `revisao-de-codigo`,
 `revisao-engenharia` e `seguranca-ai-first`), uma de trabalho com outros modelos (`delegar`, que
 passa tarefa pesada ao GPT e ao Gemini para poupar a cota do Claude), duas de revisão de ficção
-(`revisao-de-capitulo` e `revisao-de-livro`), uma de estudo clínico (`casos-ai-first`, paciente
-simulado a partir de relato de caso real, com psiquiatria preenchida e dor e anestesiologia em esqueleto) e uma de triagem de memecoin no navegador (`olha-essa`, só leitura, sem recomendar compra nem venda). A ideia comum é fazer o agente provar sozinho o que
+(`revisao-de-capitulo` e `revisao-de-livro`) e uma de triagem de memecoin no navegador (`olha-essa`, só leitura, sem recomendar compra nem venda). A ideia comum é fazer o agente provar sozinho o que
 hoje só uma pessoa consegue verificar. Cada lição traz a data e o projeto em que foi medida. A
 operação do repositório está no [`CONTRIBUTING.md`](CONTRIBUTING.md).
