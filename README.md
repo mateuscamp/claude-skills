@@ -1,6 +1,6 @@
 # Claude Code skills
 
-Skills I wrote and use daily with [Claude Code](https://claude.com/claude-code) (and Codex), mostly
+Skills I wrote and use daily with [Claude Code](https://claude.com/claude-code), Codex, Antigravity and OpenCode, mostly
 for building games and software where **the agent writes the code and a person is the scarce
 resource**.
 
@@ -64,8 +64,9 @@ each skill and checks for drift, with its own test suite in [`tests/`](tests/).
 
 ## Using them
 
-Each folder with a `SKILL.md` is a self-contained skill. To use one in Claude Code, put the folder
-in `~/.claude/skills/`:
+Each folder with a `SKILL.md` is a self-contained skill. To use one in Claude Code, Antigravity or
+OpenCode, put the folder in `~/.claude/skills/` (for Codex, symlink or copy it into
+`~/.agents/skills/`):
 
 ```sh
 git clone https://github.com/mateuscamp/claude-skills.git
@@ -102,7 +103,7 @@ How the repository itself is maintained (branches, generated copies, the Codex l
 
 ## Resumo em português
 
-Skills próprias do Claude Code, escritas em português e usadas no dia a dia. Quatro são de jogo
+Skills próprias escritas em português e usadas no dia a dia no Claude Code, Codex, Antigravity e OpenCode. Quatro são de jogo
 feito por agente (`jogos-ai-first`, que é o método, e uma por motor: Godot, Defold e LÖVE), seis
 de engenharia (`arquitetura-ai-first`, `code-audit`, `python-on-rails`, `revisao-de-codigo`,
 `revisao-engenharia` e `seguranca-ai-first`), uma de trabalho com outros modelos (`delegar`, que
