@@ -38,6 +38,8 @@ each skill and checks for drift, with its own test suite in [`tests/`](tests/).
 | [`arquitetura-ai-first`](arquitetura-ai-first/SKILL.md) | Architecture decisions for agent-built backends and full-stack apps: drivers before technology, module boundaries drawn from subdomains and bounded contexts, trade-off analysis, numbered ADRs, each decision turned into an executable fitness function in CI and a rule in `AGENTS.md`, including TDD and refactoring with an agent. |
 | [`code-audit`](code-audit/SKILL.md) | Audits PRs, local diffs and bug reports with verifiable evidence; evidence outranks the author's description, even when the author is another agent. Fixing is a separate mode that requires explicit approval. |
 | [`python-on-rails`](python-on-rails/SKILL.md) | Rails for agent-written Python: what holds in every project (uv with a lockfile, a fixed ruff rule set, strict basedpyright that fails on warnings, pytest with tests seen failing first, a single `make check` gate shared by the agent, the Stop hook and CI, typed data, explicit errors, config validated at startup, dependency audit, suppressions only with a written reason), what is a default with a declared exit (`src/` layout, a pure domain enforced by import-linter), what each project decides, and FastAPI and Django references, all measured on throwaway projects. |
+| [`revisao-de-codigo`](revisao-de-codigo/SKILL.md) | Read-only first-pass code review for bugs, logic errors and objective `AGENTS.md`/`CLAUDE.md`/ADR compliance using parallel review fronts and independent false-positive validation (confidence ≥ 80). Works across Antigravity (Gemini), Codex and Claude Code, feeding `revisao-engenharia` and `code-audit`. |
+| [`revisao-engenharia`](revisao-engenharia/SKILL.md) | Read-only second-pass engineering review covering security, performance and resource usage, edge-case/concurrency correctness and high-impact maintainability, with severity-ranked findings and verdict. Standalone adaptation complementing `revisao-de-codigo` and feeding `code-audit`. |
 | [`seguranca-ai-first`](seguranca-ai-first/SKILL.md) | Security for agent-built apps that hold secrets or personal data, drive a logged-in browser or parse files from outside: name the attacker before choosing a defense, then close the four shortcuts measured on throwaway apps that survived one to four rounds of code review and audit (outside files parsed in the process that holds the secret, world-readable databases, a browser without sandbox because of a library default, passwords taught on the command line), each with a fix and a test the agent runs by itself. |
 
 ### Security testing
@@ -100,6 +102,11 @@ How the repository itself is maintained (branches, generated copies, the Codex l
   its shortcut list was measured here, not taken from the article.
 - `code-audit` adapts the `pr-audit`, `iss-audit` and `github-resolution` rules described in an
   article by Fabio Akita; it is an adaptation, not a copy of the original files.
+- `revisao-de-codigo` adapts the multi-agent high-signal review workflow of Claude Code's
+  `/code-review` and Anthropic's official `code-review` plugin (Apache-2.0) into a standalone,
+  harness-agnostic Portuguese skill.
+- `revisao-engenharia` adapts Anthropic's `engineering` plugin `code-review` skill into a
+  standalone Portuguese engineering review skill.
 
 ## License
 
@@ -108,8 +115,9 @@ How the repository itself is maintained (branches, generated copies, the Codex l
 ## Resumo em português
 
 Skills próprias do Claude Code, escritas em português e usadas no dia a dia. Quatro são de jogo
-feito por agente (`jogos-ai-first`, que é o método, e uma por motor: Godot, Defold e LÖVE), quatro
-de engenharia (`arquitetura-ai-first`, `code-audit`, `python-on-rails` e `seguranca-ai-first`), uma de trabalho com outros modelos (`delegar`, que
+feito por agente (`jogos-ai-first`, que é o método, e uma por motor: Godot, Defold e LÖVE), seis
+de engenharia (`arquitetura-ai-first`, `code-audit`, `python-on-rails`, `revisao-de-codigo`,
+`revisao-engenharia` e `seguranca-ai-first`), uma de trabalho com outros modelos (`delegar`, que
 passa tarefa pesada ao GPT e ao Gemini para poupar a cota do Claude), duas de revisão de ficção
 (`revisao-de-capitulo` e `revisao-de-livro`), uma de estudo clínico (`casos-ai-first`, paciente
 simulado a partir de relato de caso real, com psiquiatria preenchida e dor e anestesiologia em esqueleto) e uma de triagem de memecoin no navegador (`olha-essa`, só leitura, sem recomendar compra nem venda). A ideia comum é fazer o agente provar sozinho o que
