@@ -56,6 +56,12 @@ each skill and checks for drift, with its own test suite in [`tests/`](tests/).
 | [`revisao-de-livro`](revisao-de-livro/SKILL.md) | Second pass over a whole book's chapter reviews, looking for what only exists *between* chapters: unpaid promises, shifting internal rules, characters who vanish, the reader's engagement curve. |
 | [`pega-mania`](pega-mania/SKILL.md) | Hunts the agent's writing tics that the author rejects in text he will narrate or publish (stating and denying in the same breath, suspense that only announces, questions the text answers itself, punchline fragments, closers that repeat), using one living list shared by every project, a grep pass and the `/humanizer` skill, and records each new tic he confirms with the real sentence and its rewrite. |
 
+### Guided learning
+
+| Skill | What it does |
+|---|---|
+| [`aprendizado-guiado`](aprendizado-guiado/SKILL.md) | Socratic tutor mode for learning a topic or unblocking a line of reasoning in short steps: one question or task per reply, a hint ladder, level tuned by the person's attempt, and a closing check that requires producing or explaining rather than recognizing. Never hands over the answer or anticipates the next step unless the person asks to leave the mode. |
+
 ### Token triage in the browser
 
 | Skill | What it does |
@@ -110,6 +116,6 @@ feito por agente (`jogos-ai-first`, que é o método, e uma por motor: Godot, De
 de engenharia (`arquitetura-ai-first`, `code-audit`, `python-on-rails`, `revisao-de-codigo`,
 `revisao-engenharia` e `seguranca-ai-first`), uma de trabalho com outros modelos (`delegar`, que
 passa tarefa pesada ao GPT e ao Gemini para poupar a cota do Claude), duas de revisão de ficção
-(`revisao-de-capitulo` e `revisao-de-livro`) e uma de triagem de memecoin no navegador (`olha-essa`, só leitura, sem recomendar compra nem venda). A ideia comum é fazer o agente provar sozinho o que
+(`revisao-de-capitulo` e `revisao-de-livro`), uma de aprendizado guiado (`aprendizado-guiado`, tutor socrático que faz uma pergunta ou tarefa por resposta, sem entregar a resposta pronta) e uma de triagem de memecoin no navegador (`olha-essa`, só leitura, sem recomendar compra nem venda). A ideia comum é fazer o agente provar sozinho o que
 hoje só uma pessoa consegue verificar. Cada lição traz a data e o projeto em que foi medida. A
 operação do repositório está no [`CONTRIBUTING.md`](CONTRIBUTING.md).
